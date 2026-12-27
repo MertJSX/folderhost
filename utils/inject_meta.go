@@ -2,6 +2,7 @@ package utils
 
 import (
 	"fmt"
+	"html"
 	"os"
 	"strings"
 	"time"
@@ -34,10 +35,12 @@ func InjectShareMetaTags(htmlStr string, shareID string, baseURL string) string 
 		}
 	}
 
+	safeDisplayName := html.EscapeString(record.DisplayName)
+
 	description := fmt.Sprintf("Download using FolderHost, a self-hosted open-source cloud storage platform.\n\nSize: %s\nShared by: %s\nDate: %s\nTotal downloads: %d",
-		sizeStr,
-		record.Username,
-		dateStr,
+		html.EscapeString(sizeStr),
+		html.EscapeString(record.Username),
+		html.EscapeString(dateStr),
 		record.DownloadCount)
 
 	metaTags := fmt.Sprintf(`
@@ -46,10 +49,10 @@ func InjectShareMetaTags(htmlStr string, shareID string, baseURL string) string 
 		<meta property="og:type" content="website" />
 		<meta property="og:image" content="%s/favicon.webp" />
 		<meta name="theme-color" content="#0284c7" />
-	`, record.DisplayName, description, baseURL)
+	`, safeDisplayName, description, html.EscapeString(baseURL))
 
 	htmlStr = strings.Replace(htmlStr, "</head>", metaTags+"</head>", 1)
-	htmlStr = strings.Replace(htmlStr, "<title>FolderHost</title>", fmt.Sprintf("<title>%s - FolderHost</title>", record.DisplayName), 1)
+	htmlStr = strings.Replace(htmlStr, "<title>FolderHost</title>", fmt.Sprintf("<title>%s - FolderHost</title>", safeDisplayName), 1)
 
 	return htmlStr
 }
