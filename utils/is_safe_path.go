@@ -24,6 +24,11 @@ func IsSafePath(requestedPath string) bool {
 }
 
 func IsSafePathForScope(requestedPath string, userScope string) bool {
+
+	if userScope == "" {
+		return IsSafePath(requestedPath)
+	}
+
 	globalBase := filepath.Clean(fmt.Sprintf("./%s", config.Config.Folder))
 	scopedBase := filepath.Join(globalBase, userScope)
 	cleanPath := filepath.Clean(requestedPath)
