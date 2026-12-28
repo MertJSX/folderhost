@@ -11,7 +11,7 @@ func SearchRecoveryRecords(limit, skip int, locationPrefix string) ([]types.Reco
 	var foundList []types.RecoveryRecord
 	rows, err := database.DB.Query(`
 		SELECT * FROM recovery WHERE oldLocation LIKE ? ORDER BY created_at DESC LIMIT ? OFFSET ?;
-	`, locationPrefix+"%", limit, skip)
+	`, locationPrefix+"/%", limit, skip)
 
 	if err != nil {
 		return nil, fmt.Errorf("error while getting recovery records: %v", err)
