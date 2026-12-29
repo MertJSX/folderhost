@@ -21,7 +21,7 @@ func CreateCopy(c *fiber.Ctx) error {
 		extname    string            = ""
 		account    types.Account     = c.Locals("account").(types.Account)
 		config     *types.ConfigFile = &config.Config
-		scope      string            = c.Locals("account").(types.Account).Scope
+		scope      string            = c.Locals("account").(types.Account).Scope + "/"
 	)
 
 	if !account.Permissions.Copy {
@@ -31,7 +31,7 @@ func CreateCopy(c *fiber.Ctx) error {
 	pathStat, err := os.Stat(fmt.Sprintf("%s%s", config.GetScopedFolder(scope), path))
 
 	if os.IsNotExist(err) {
-		return c.Status(400).JSON(fiber.Map{"err": "The item doesn't exist!"})
+		return c.Status(404).JSON(fiber.Map{"err": "The item doesn't exist!"})
 	}
 
 	parentPath = utils.GetParentPath(path)
