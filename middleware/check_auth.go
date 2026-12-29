@@ -114,23 +114,23 @@ func CheckAuth(c *fiber.Ctx) error {
 			cache.LoginFailedCache.Delete(username)
 		}
 		c.Locals("account", cacheAccount)
-		accountScope = config.Config.GetScopedFolder(c.Locals("account").(types.Account).Scope) + "/"
+		accountScope = config.Config.GetScopedFolder(c.Locals("account").(types.Account).Scope)
 
 		for _, p := range queriesToCheck {
 			val := c.Query(p)
-			if val != "" && !utils.IsSafePath(val) {
-				return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
+			if val == "" {
+				continue
 			}
-			if val != "" && !utils.IsSafePathForScope(accountScope+val, c.Locals("account").(types.Account).Scope) {
+			if !utils.IsSafePath(val) || !utils.IsSafePathForScope(accountScope+"/"+val, c.Locals("account").(types.Account).Scope) {
 				return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
 			}
 		}
 		for _, p := range paramsToCheck {
 			val := c.Params(p)
-			if val != "" && !utils.IsSafePath(val) {
-				return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
+			if val == "" {
+				continue
 			}
-			if val != "" && !utils.IsSafePathForScope(accountScope+val, c.Locals("account").(types.Account).Scope) {
+			if !utils.IsSafePath(val) || !utils.IsSafePathForScope(accountScope+"/"+val, c.Locals("account").(types.Account).Scope) {
 				return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
 			}
 		}
@@ -162,21 +162,23 @@ func CheckAuth(c *fiber.Ctx) error {
 	cache.SessionCache.Set(username, foundAccount, 30*time.Minute)
 	c.Locals("account", foundAccount)
 
+	accountScope = config.Config.GetScopedFolder(c.Locals("account").(types.Account).Scope)
+
 	for _, p := range queriesToCheck {
 		val := c.Query(p)
-		if val != "" && !utils.IsSafePath(val) {
-			return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
+		if val == "" {
+			continue
 		}
-		if val != "" && !utils.IsSafePathForScope(accountScope+val, c.Locals("account").(types.Account).Scope) {
+		if !utils.IsSafePath(val) || !utils.IsSafePathForScope(accountScope+"/"+val, c.Locals("account").(types.Account).Scope) {
 			return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
 		}
 	}
 	for _, p := range paramsToCheck {
 		val := c.Params(p)
-		if val != "" && !utils.IsSafePath(val) {
-			return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
+		if val == "" {
+			continue
 		}
-		if val != "" && !utils.IsSafePathForScope(accountScope+val, c.Locals("account").(types.Account).Scope) {
+		if !utils.IsSafePath(val) || !utils.IsSafePathForScope(accountScope+"/"+val, c.Locals("account").(types.Account).Scope) {
 			return c.Status(403).JSON(fiber.Map{"err": "forbidden"})
 		}
 	}
