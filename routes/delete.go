@@ -24,7 +24,7 @@ func Delete(c *fiber.Ctx) error {
 
 	config := &config.Config
 
-	scope := c.Locals("account").(types.Account).Scope
+	scope := c.Locals("account").(types.Account).Scope + "/"
 	path := fmt.Sprintf("%s%s", config.GetScopedFolder(scope), c.Query("path"))
 
 	pathStat, err := os.Stat(path)

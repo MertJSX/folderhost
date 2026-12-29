@@ -27,7 +27,7 @@ func ReadFile(c *fiber.Ctx) error {
 	}
 
 	path = c.Query("filepath")
-	scope := c.Locals("account").(types.Account).Scope
+	scope := c.Locals("account").(types.Account).Scope + "/"
 
 	if utils.IsNotExistingPath(fmt.Sprintf("%s%s", config.GetScopedFolder(scope), path)) {
 		return c.Status(400).JSON(fiber.Map{"err": "Filepath is not existing!"})

@@ -25,7 +25,7 @@ func ResetRecoveryRecords(c *fiber.Ctx) error {
 	}
 
 	account := c.Locals("account").(types.Account)
-	err := recovery.ResetRecoveryRecords(config.Config.Folder + account.Scope)
+	err := recovery.ResetRecoveryRecords(config.Config.Folder + account.Scope + "/")
 
 	if err != nil {
 		return c.Status(500).JSON(fiber.Map{

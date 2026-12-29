@@ -30,7 +30,7 @@ func Rename(c *fiber.Ctx) error {
 		)
 	}
 
-	scope := c.Locals("account").(types.Account).Scope
+	scope := c.Locals("account").(types.Account).Scope + "/"
 
 	if requestType != "move" && requestType != "rename" {
 		return c.Status(400).JSON(fiber.Map{"err": "Bad request!"})

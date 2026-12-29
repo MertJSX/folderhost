@@ -167,15 +167,12 @@ func ChunkedUpload(c *fiber.Ctx) error {
 		return c.JSON(fiber.Map{"response": "Successfully uploaded!", "uploaded": true})
 	}
 
-	// ---- ÇOK CHUNK'LI ----
 	if fileID == "" {
 		return c.Status(400).JSON(fiber.Map{"err": "Missing fileID"})
 	}
 
-	// İlk gelen chunk kontrolü yapar, diğerleri bekler.
 	failed := checkOnce(fileID, finalPath, int32(total))
 
-	// Her chunk geldiğinde sayacı artır (başarılı veya değil).
 	defer markReceived(fileID)
 
 	if failed {

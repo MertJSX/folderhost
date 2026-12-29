@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"syscall"
 	"time"
 
@@ -37,7 +38,10 @@ func ReadDirectory(c *fiber.Ctx) error {
 		path = ""
 	}
 
-	var dirPath string = fmt.Sprintf("%s%s", config.GetScopedFolder(scope), path)
+	var dirPath string = fmt.Sprintf("%s/%s", config.GetScopedFolder(scope), path)
+	var multiSlash = regexp.MustCompile(`/+`)
+	dirPath = multiSlash.ReplaceAllString(dirPath, "/")
+
 	directoryData, err := os.Stat(dirPath)
 	var pathCacheName string = dirPath
 

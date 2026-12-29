@@ -40,7 +40,7 @@ func RecoverItem(c *fiber.Ctx) error {
 		})
 	}
 
-	if !strings.HasPrefix(currentRecord.OldLocation, config.Config.Folder+account.Scope) {
+	if !strings.HasPrefix(currentRecord.OldLocation, config.Config.Folder+account.Scope+"/") {
 		return c.Status(403).JSON(
 			fiber.Map{"err": "Out of scope error! No permission!"},
 		)
