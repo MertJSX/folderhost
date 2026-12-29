@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- Security improvements included in this release. A security advisory will follow.
+
+## [v26.11.0] - 2026-11-01
+
 ### Added
 - Added comprehensive unit tests for file operations:
   - File creation, reading, moving, renaming, copying, deletion
